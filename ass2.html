@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ass2</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: #050210;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .prsten {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: conic-gradient(#fb5dad, #55fb9f, #b97aff, #fb5dad);
+      animation: rotate 1.2s linear infinite;
+      z-index: 1;
+    }
+
+    .prsten::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 340px;
+      height: 340px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: conic-gradient(#fb5dad, #55fb9f, #b97aff, #fb5dad);
+      filter: blur(60px);
+      opacity: 0.6;
+      z-index: -1;
+    }
+
+    .centar {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 240px;
+      height: 240px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background-color: #050210;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .centar::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0px;
+      height: 0px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background-color: #2e2e38;
+      animation: fillGray 1.2s ease-out infinite;
+    }
+
+    @keyframes rotate {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes fillGray {
+      0% {
+        width: 0px;
+        height: 0px;
+        opacity: 0.8;
+      }
+      100% {
+        width: 240px;
+        height: 240px;
+        opacity: 0.8;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="prsten">
+    <div class="centar"></div>
+  </div>
+</body>
+</html>
